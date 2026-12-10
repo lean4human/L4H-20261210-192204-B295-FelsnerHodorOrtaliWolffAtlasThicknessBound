@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192204-B295-FelsnerHodorOrtaliWolffAtlasThicknessBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a function $F\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every finite poset $P$ satisfies\n\\[\n\\operatorname{at}(P)\\le F(\\dim(P))?\n\\]",
+          "title": "Can order dimension bound atlas thickness? (Felsner–Hodor–Ortali–Wolff, §6(2))",
+          "value": "Theorem 1 gives $\\dim(P)\\le 2\\operatorname{at}(P)$. The question asks for a bound in the reverse direction and tests whether order dimension alone can control the number of plane maps needed to recover the successor sets."
+        },
+        "zh": {
+          "statement": "是否存在函数 $F\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个有限偏序集 $P$ 都满足\n\\[\n\\operatorname{at}(P)\\le F(\\dim(P))?\n\\]",
+          "title": "阶维数能否控制图册厚度？（Felsner–Hodor–Ortali–Wolff，第 6 节第 2 项）",
+          "value": "原文定理 1 已给出 $\\dim(P)\\le 2\\operatorname{at}(P)$。本题问反向是否也存在函数界，即仅凭阶维数能否控制恢复各元素后继集合所需的平面图数量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefan Felsner",
+          "Jędrzej Hodor",
+          "Giacomo Ortali",
+          "Alexander Wolff"
+        ],
+        "locator": "§6, item 2, printed and PDF p. 12, from “However, we did not find a family of posets with constant dimension and unbounded atlas thickness” through “functionally equivalent or not.”",
+        "path": "README.md",
+        "prior_credit": "Theorem 1 of the source gives the dimension bound in terms of atlas thickness. The fixed dossier records Fishburn’s 1990 partition-thickness result from its abstract, giving the qualitative obstruction at dimension three because the tight elements of a chart induce a poset of dimension at most two. The full Fishburn article remains unverified in that dossier. The fixed TrureTuring declaration gives unbounded atlas thickness on an explicit family of finite posets of dimension exactly three.",
+        "revision": "4b43285bfc807a2379ebeb28f6e022d42920093f",
+        "sha256": "a41cc9b919424ae4f0a87cef48a72992782ca83c2274d2df4768420b985d1020"
+      },
+      "state": "preparing",
+      "target_digest": "a619983d54a29e2a89df09a14b84b588a2b54513cd73c6f18c663e6944143002"
+    }
+  }
 }
