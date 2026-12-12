@@ -24,6 +24,30 @@
           "value": "原论文第一条定理给出上界，阶维数至多为图册厚度的两倍。本题问反方向是否也存在函数界，即仅凭阶维数能否控制恢复各元素后继集合所需的平面图数量。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-coordinate product has at most one rank tuple, so joint injectivity restricts this case to the empty carrier or a singleton. An empty atlas covers the empty carrier and a singleton uses one map. These finite bounds accommodate conventions that give a singleton dimension one. Weak inequalities handle equality and coordinate ties.",
+        "correspondence": {
+          "conclusion": "A single natural-valued function must bound the size of an atlas for every admissible finite poset at every dimension allowance. Each element has a witnessing map that recovers the weak order comparison to all elements.",
+          "correspondence": "A function bounding atlas thickness at the exact dimension gives the allowance form by maximizing over the finitely many dimensions up to the allowance. Conversely, applying the allowance form at the exact dimension gives the paper’s question. Finite ranks and their embeddings into a common linear order preserve coordinatewise comparisons.",
+          "definitions": "The paper defines dimension as the minimum size of a realizer, equivalently the minimum product dimension. Plane maps are injective maps into the real plane. Tightness means equality of the closed successor set with the plane dominance successor set. Atlas thickness is the minimum size of an elementwise covering family of such maps.",
+          "hypotheses": "The carrier is finite and its order is represented by a jointly injective tuple of ranks in a product of linear orders. Each given rank family determines a partial order of dimension at most the number of coordinates. Every finite poset and every dimension allowance for it admit such a representation.",
+          "reviewer": "site-review-Uj8_iqFL13te_FbCC7ygnAlhoO-po-G9wI42D7wDrGs",
+          "scope": "This is the full unresolved direction of the second item, for ordinary order dimension and arbitrary finite posets. The third item asks independently for the minimum size of a local subfamily of one common family of linear extensions.",
+          "source_statement": "Section Six, item two, asks whether order dimension and atlas thickness are functionally equivalent. Theorem One supplies the bound on dimension by twice the atlas thickness, leaving the existence of a uniform bound on atlas thickness in terms of order dimension."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for finite types, linear orders, natural and real numbers, and injectivity. The equivalence of the realizer and product descriptions is stated in Section One. The fixed TrureTuring disproof is a separate citation and is absent from the target imports.",
+        "domains": "The bound and allowance range over natural numbers. A finite carrier can be relabeled by a finite ordinal. Rank coordinates use a common linearly ordered type. Charts map the entire carrier into pairs of real numbers.",
+        "evidence": {
+          "audit_sha256": "6a1c1c40478b911a8e6560fbbf373e085290df288d6b0dcdc52b8757a43e30e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb693124fd9b14309ae074f8dd124da990e96de8027a98cece87b0e048b6872d"
+        },
+        "nonvacuity": "Rank coordinates for a realizer supply instances for all finite posets. A chart can make any chosen element tight by placing its strict successors strictly above it in both coordinates and placing all other elements strictly below it in both coordinates, using distinct points. This gives a finite atlas, with its size subject to the bound being asked for.",
+        "preparer": "site-publication-a82f209a6600e13bf008767743285ac20d563e02",
+        "reviewer": "site-review-Uj8_iqFL13te_FbCC7ygnAlhoO-po-G9wI42D7wDrGs",
+        "source_sha256": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837",
+        "target_digest": "a619983d54a29e2a89df09a14b84b588a2b54513cd73c6f18c663e6944143002"
+      },
       "source": {
         "authors": [
           "Stefan Felsner",
@@ -37,7 +61,7 @@
         "revision": "a82f209a6600e13bf008767743285ac20d563e02",
         "sha256": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a619983d54a29e2a89df09a14b84b588a2b54513cd73c6f18c663e6944143002"
     }
   }
