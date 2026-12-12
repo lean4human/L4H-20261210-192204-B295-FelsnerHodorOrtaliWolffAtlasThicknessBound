@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a function $F\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every finite poset $P$ satisfies\n\\[\n\\operatorname{at}(P)\\le F(\\dim(P))?\n\\]",
+      "id": "uniform-function",
+      "lean_fragment": "  ∃ F : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lean expresses $\\dim(P)\\le d$ by an injective representation in the product of $d$ copies of a linear order, which gives the order on $P$ by coordinatewise comparison. For finite $P$, the values of each coordinate can be replaced by their ranks. The product representation is injective as a whole, so its induced relation is a partial order.",
+      "id": "finite-order-and-ranks",
+      "lean_fragment": "    ∀ (d : ℕ) (P L : Type) [Fintype P] [LinearOrder L]\n      (rank : Fin d → P → L),\n      Function.Injective (fun x i => rank i x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the equivalent bound $\\operatorname{at}(P)\\le F(d)$ whenever $\\dim(P)\\le d$. From a bound at the exact dimension, one obtains a bound of this form by taking the maximum over dimensions up to $d$.",
+      "id": "size-budget",
+      "lean_fragment": "      ∃ k : ℕ, k ≤ F d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A plane map is an injection $\\mu\\colon P\\to\\mathbb{R}^2$.",
+      "id": "injective-plane-maps",
+      "lean_fragment": "        ∃ charts : Fin k → P → ℝ × ℝ,\n          (∀ j, Function.Injective (charts j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An atlas is a family of plane maps in which each element is tight on at least one map.",
+      "id": "elementwise-cover",
+      "lean_fragment": "          ∀ x, ∃ j, ∀ y,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x$ is tight on $\\mu$ if for every $y\\in P$,\n\\[\nx\\le_P y\\quad\\Longleftrightarrow\\quad\n\\mu_1(x)\\le\\mu_1(y)\\ \\text{and}\\ \\mu_2(x)\\le\\mu_2(y).\n\\]",
+      "id": "weak-tightness-equivalence",
+      "lean_fragment": "          ∀ x, ∃ j, ∀ y,\n            (∀ i, rank i x ≤ rank i y) ↔\n              (charts j x).1 ≤ (charts j y).1 ∧\n                (charts j x).2 ≤ (charts j y).2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a82f209a6600e13bf008767743285ac20d563e02",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the requested functional bound using a dimension allowance. It expresses the poset order by comparisons in a product of linear orders and asks for a bounded family of injective plane maps that witnesses tightness at every element.",
+      "credit": "Stefan Felsner, Jędrzej Hodor, Giacomo Ortali, and Alexander Wolff ask this question in the second item of Section Six of Navigating Posets with Few Maps. The TrureTuring dossier records from Fishburn’s abstract a qualitative obstruction through partition thickness. The fixed TrureTuring declaration gives a formal disproof using finite posets of order dimension exactly three.",
+      "motivation": "The first theorem in the paper bounds order dimension by twice atlas thickness. The authors then ask whether order dimension alone controls the number of plane maps required to recover the successor set of every element of a finite poset.",
+      "statement": "Is there a function $F\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every finite poset $P$ satisfies\n\\[\n\\operatorname{at}(P)\\le F(\\dim(P))?\n\\]",
+      "title": "Can order dimension bound atlas thickness? (Felsner–Hodor–Ortali–Wolff, §6(2))"
+    },
+    "zh": {
+      "contribution": "Lean 命题以维数上限表达所问的统一函数界，用线性序乘积的逐坐标比较表示偏序，并要求存在一族数量受限的单射平面图，使每个元素都在其中一张图上是紧的。",
+      "credit": "Stefan Felsner、Jędrzej Hodor、Giacomo Ortali 与 Alexander Wolff 在《Navigating Posets with Few Maps》第六节第二项提出这一问题。固定档案根据 Fishburn 的论文摘要记录了经由划分厚度得到的定性障碍。TrureTuring 的固定声明给出了阶维数恰为三的有限偏序集族所构成的形式化否证。",
+      "motivation": "论文第一条定理表明，阶维数至多为图册厚度的两倍。作者进一步询问，仅凭有限偏序集的阶维数，能否控制恢复所有元素后继集合所需的平面图数量。",
+      "statement": "是否存在函数 $F\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个有限偏序集 $P$ 都满足\n\\[\n\\operatorname{at}(P)\\le F(\\dim(P))?\n\\]",
+      "title": "阶维数能否控制图册厚度？（Felsner–Hodor–Ortali–Wolff，第 6 节第 2 项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192204-B295-FelsnerHodorOrtaliWolffAtlasThicknessBound",
+  "review_scope": {
+    "boundary_cases": "The zero-coordinate product has at most one rank tuple, so joint injectivity restricts this case to the empty carrier or a singleton. An empty atlas covers the empty carrier and a singleton uses one map. These finite bounds accommodate conventions that give a singleton dimension one. Weak inequalities handle equality and coordinate ties.",
+    "correspondence": {
+      "conclusion": "A single natural-valued function must bound the size of an atlas for every admissible finite poset at every dimension allowance. Each element has a witnessing map that recovers the weak order comparison to all elements.",
+      "correspondence": "A function bounding atlas thickness at the exact dimension gives the allowance form by maximizing over the finitely many dimensions up to the allowance. Conversely, applying the allowance form at the exact dimension gives the paper’s question. Finite ranks and their embeddings into a common linear order preserve coordinatewise comparisons.",
+      "definitions": "The paper defines dimension as the minimum size of a realizer, equivalently the minimum product dimension. Plane maps are injective maps into the real plane. Tightness means equality of the closed successor set with the plane dominance successor set. Atlas thickness is the minimum size of an elementwise covering family of such maps.",
+      "hypotheses": "The carrier is finite and its order is represented by a jointly injective tuple of ranks in a product of linear orders. Each given rank family determines a partial order of dimension at most the number of coordinates. Every finite poset and every dimension allowance for it admit such a representation.",
+      "reviewer": "site-review-Uj8_iqFL13te_FbCC7ygnAlhoO-po-G9wI42D7wDrGs",
+      "scope": "This is the full unresolved direction of the second item, for ordinary order dimension and arbitrary finite posets. The third item asks independently for the minimum size of a local subfamily of one common family of linear extensions.",
+      "source_statement": "Section Six, item two, asks whether order dimension and atlas thickness are functionally equivalent. Theorem One supplies the bound on dimension by twice the atlas thickness, leaving the existence of a uniform bound on atlas thickness in terms of order dimension."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for finite types, linear orders, natural and real numbers, and injectivity. The equivalence of the realizer and product descriptions is stated in Section One. The fixed TrureTuring disproof is a separate citation and is absent from the target imports.",
+    "domains": "The bound and allowance range over natural numbers. A finite carrier can be relabeled by a finite ordinal. Rank coordinates use a common linearly ordered type. Charts map the entire carrier into pairs of real numbers.",
+    "nonvacuity": "Rank coordinates for a realizer supply instances for all finite posets. A chart can make any chosen element tight by placing its strict successors strictly above it in both coordinates and placing all other elements strictly below it in both coordinates, using distinct points. This gives a finite atlas, with its size subject to the bound being asked for.",
+    "preparer": "site-publication-a82f209a6600e13bf008767743285ac20d563e02",
+    "reviewer": "site-review-Uj8_iqFL13te_FbCC7ygnAlhoO-po-G9wI42D7wDrGs",
+    "source_sha256": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837",
+    "target_digest": "a619983d54a29e2a89df09a14b84b588a2b54513cd73c6f18c663e6944143002"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefan Felsner",
+      "Jędrzej Hodor",
+      "Giacomo Ortali",
+      "Alexander Wolff"
+    ],
+    "locator": "§6, item 2, printed and PDF p. 12, from “However, we did not find a family of posets with constant dimension and unbounded atlas thickness” through “functionally equivalent or not.”",
+    "path": "README.md",
+    "prior_credit": "Theorem 1 of the source gives the dimension bound in terms of atlas thickness. The fixed dossier records Fishburn’s 1990 partition-thickness result from its abstract, giving the qualitative obstruction at dimension three because the tight elements of a chart induce a poset of dimension at most two. The full Fishburn article remains unverified in that dossier. The fixed TrureTuring declaration gives unbounded atlas thickness on an explicit family of finite posets of dimension exactly three.",
+    "revision": "a82f209a6600e13bf008767743285ac20d563e02",
+    "sha256": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837"
+  },
+  "source_digest": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837",
+  "sources": {
+    "README.md": {
+      "sha256": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The rank coordinates represent a finite poset in a product of linear orders.\nA plane atlas must cover all points by tightness in the weak product order. -/\ndef wishpool_target_prop : Prop :=\n  ∃ F : ℕ → ℕ,\n    ∀ (d : ℕ) (P L : Type) [Fintype P] [LinearOrder L]\n      (rank : Fin d → P → L),\n      Function.Injective (fun x i => rank i x) →\n      ∃ k : ℕ, k ≤ F d ∧\n        ∃ charts : Fin k → P → ℝ × ℝ,\n          (∀ j, Function.Injective (charts j)) ∧\n          ∀ x, ∃ j, ∀ y,\n            (∀ i, rank i x ≤ rank i y) ↔\n              (charts j x).1 ≤ (charts j y).1 ∧\n                (charts j x).2 ≤ (charts j y).2\n",
+    "state": "preparing",
+    "target_digest": "a619983d54a29e2a89df09a14b84b588a2b54513cd73c6f18c663e6944143002"
+  },
+  "target_id": "proposition"
+}

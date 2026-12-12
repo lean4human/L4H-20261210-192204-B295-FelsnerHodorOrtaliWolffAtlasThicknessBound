@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values of the function can account for the empty carrier and singleton, whose atlas sizes are at most one.",
+      "clause": "uniform-function",
+      "conclusion": "The outer proposition asserts the atlas-thickness bound left open by the paper, in the direction from dimension to atlas thickness.",
+      "definitions": "Both domain and codomain are natural numbers, as the dimension and the minimum number of maps are finite cardinalities.",
+      "dependencies": "The source question uses the dimension of a poset. Passing to a dimension allowance uses a finite maximum over smaller dimensions.",
+      "hypotheses": "The discussion of dimension and atlas thickness concerns finite posets throughout the paper.",
+      "nonvacuity": "Natural-valued functions are available. The mathematical requirement is that one of them simultaneously bounds all the indicated atlas sizes.",
+      "quantifiers": "The existential function is outside the universal quantifiers, so a single function must work for every dimension allowance and finite poset.",
+      "scope_and_credit": "The four paper authors ask this in Section Six, item two. Their Theorem One supplies the direction from atlas thickness to dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero coordinates the rank tuple is unique, and joint injectivity limits the carrier to at most one element. Coordinatewise ties are allowed.",
+      "clause": "finite-order-and-ranks",
+      "conclusion": "Every admitted rank family determines a poset whose dimension is at most the allowance. Every finite poset of dimension within that allowance can be represented.",
+      "definitions": "The order is coordinatewise comparison of ranks. Joint injectivity ensures that equality of all ranks implies equality of the elements.",
+      "dependencies": "Section One identifies dimension with the least product dimension. Lean uses finite types, linear orders and jointly injective functions to express the representation.",
+      "hypotheses": "Finiteness permits ranks in each coordinate. A shared linear order suffices by placing each set of ranks in the natural numbers.",
+      "nonvacuity": "A realizer gives ranks by the linear extensions. For a larger allowance a nonempty realizer can be padded with repeated coordinates, and trivial carriers have constant ranks.",
+      "quantifiers": "For every allowance the target ranges over finite carriers, linear orders and families of ranks indexed by that allowance.",
+      "scope_and_credit": "The coordinates represent the ordinary order dimension of the original paper. Their index counts product factors in the representation, independently of the number of plane maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty atlas is available for an empty carrier. Covering a nonempty carrier forces at least one map. Deduplicating an indexed family can only reduce its size.",
+      "clause": "size-budget",
+      "conclusion": "The number of indexed maps is bounded inclusively, and the subsequent obligations ensure that they form an atlas.",
+      "definitions": "Atlas thickness is the least atlas size. Existence of a finite atlas with at most the prescribed number of maps expresses the same bound.",
+      "dependencies": "The finite maximum of the exact-dimension values up to the allowance yields the forward translation. Specializing to the exact dimension yields the converse.",
+      "hypotheses": "The order determined by the ranks has dimension at most the allowance, so the controlling value is the bound at that allowance.",
+      "nonvacuity": "Every nonempty finite poset admits an atlas by taking a map tight at each point in turn, so the minimum exists. The uniform estimate is the outstanding requirement.",
+      "quantifiers": "After the bound and rank representation are fixed, the target chooses a number of maps that can depend on the represented poset.",
+      "scope_and_credit": "The budget applies to the atlas in item two. The budget on linear extensions in item three belongs to a separate minimization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty-domain maps are injective and a singleton can be sent to any point. A tie in one coordinate is compatible with joint injectivity.",
+      "clause": "injective-plane-maps",
+      "conclusion": "All maps in the family have the plane domain and injectivity properties used by the paper’s atlas definition.",
+      "definitions": "Each map sends the whole finite poset into a pair of real coordinates. Injectivity is required of that pair-valued function.",
+      "dependencies": "The map type and the injectivity predicate are supplied by Mathlib, with the geometric definition given in Section One.",
+      "hypotheses": "The paper defines plane maps by injectivity. Either coordinate may repeat while the pair still distinguishes distinct elements.",
+      "nonvacuity": "A finite poset can be injected into the plane. The separate tightness and cover obligations specify what an atlas must additionally achieve.",
+      "quantifiers": "One family of maps is chosen for the poset, and injectivity is required separately for every map in the family.",
+      "scope_and_credit": "The codomain is the real plane used by item two. The first item considers the extension to a higher-dimensional ambient space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty carrier satisfies the coverage condition vacuously. If the carrier is nonempty, the existence of a witness forces a nonempty index set.",
+      "clause": "elementwise-cover",
+      "conclusion": "The chosen member recovers the full successor set of the element, yielding pointwise coverage by the common family.",
+      "definitions": "An atlas covers the poset when every element is tight on at least one family member. Each element may use its own map.",
+      "dependencies": "Section One defines coverage through tightness on a map. The quantified index and the comparison equivalence encode those two parts.",
+      "hypotheses": "The witnessing index lies in the same finite family whose size and injectivity satisfy the preceding clauses.",
+      "nonvacuity": "For any finite nonempty poset, one map per element can witness coverage. Whether these maps can be reduced to the dimension-dependent budget is precisely the question.",
+      "quantifiers": "After choosing the family, for each element one index is chosen before quantifying over comparison elements.",
+      "scope_and_credit": "The original authors require at least one witnessing map per element. The cover quantifiers permit different elements to choose the same chart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two elements are equal both sides hold by reflexivity. For distinct points with a tie in one coordinate the other coordinate still governs weak dominance.",
+      "clause": "weak-tightness-equivalence",
+      "conclusion": "Both implications give equality of the closed successor sets in the poset and the witnessing map, recovering exactly the successors.",
+      "definitions": "The left side is the induced partial order across all rank coordinates. The right side is dominance under the two weak coordinate inequalities of the plane.",
+      "dependencies": "Section One defines dominance using weak coordinate inequalities and defines tightness by equality of closed successor sets. This is the convention used by the fixed TrureTuring result.",
+      "hypotheses": "The rank tuple and each plane map are jointly injective in their respective domains. Weak comparisons allow coincident individual coordinate values.",
+      "nonvacuity": "A map tight at one element can be obtained by choosing distinct points on either side of it according to the successor relation. The existence of a bounded covering family is a separate requirement.",
+      "quantifiers": "For each element and its witnessing map, the equivalence holds for every comparison element, including the element itself.",
+      "scope_and_credit": "The original paper’s body gives the precise dominance convention for the atlas question. The fixed formal disproof uses the same weak inequalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb693124fd9b14309ae074f8dd124da990e96de8027a98cece87b0e048b6872d",
+  "repository": "lean4human/L4H-20261210-192204-B295-FelsnerHodorOrtaliWolffAtlasThicknessBound",
+  "reviewer_operation": "site-review-Uj8_iqFL13te_FbCC7ygnAlhoO-po-G9wI42D7wDrGs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target accounts for the complete open direction in Section Six, item two. One bound must work for all finite posets as a function of ordinary order dimension. The paper’s product dimension equals its realizer dimension, and a finite maximum converts an exact-dimension bound to the allowance used in Lean. The target includes the entire atlas definition through map injectivity, elementwise coverage and equality of the closed successor sets under weak dominance. Theorem One supplies the other direction of the paper’s functional equivalence question.",
+  "source_digest": "fde3050d24309bee91678be97eacb8149c92f278e1a3cc3bd78fccdea5412837",
+  "target_id": "proposition"
+}
